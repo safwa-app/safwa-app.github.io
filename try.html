@@ -88,6 +88,17 @@
     color: #f4efe2; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
     border-radius: 8px; padding: 4px 9px; user-select: all;
   }
+  .share-btn {
+    display: none; align-items: center; gap: 6px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700;
+    color: var(--band-fg); background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(226, 193, 114, .6); border-radius: 999px; padding: 6px 14px;
+  }
+  .share-btn svg { width: 17px; height: 17px; fill: #e2c172; }
+  @media (max-width: 640px) {
+    .top { flex-wrap: nowrap; }
+    .top-link { display: none; }
+    .share-btn { display: inline-flex; flex: none; }
+  }
   .top .copy { color: var(--band-fg); border: 1px solid rgba(226, 193, 114, .6); padding: 5px 12px; font-size: 13px; }
   .top .copy.done { color: #e2c172; border-color: #e2c172; }
 
@@ -169,6 +180,11 @@
       <code>safwa-app.github.io/try.html</code>
       <button class="copy" type="button" data-copy="https://safwa-app.github.io/try.html" data-label="نسخ">نسخ</button>
     </div>
+    <!-- الجوال: لا يتّسع الصفّ للرابط ⇒ زرّ مشاركة يفتح قائمة الجوال (واتساب…)، وإلا نسخ -->
+    <button class="share-btn" type="button" id="shareBtn" aria-label="مشاركة رابط التجربة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8a3 3 0 10-3-3c0 .2 0 .5.1.7L8 9.8A3 3 0 003 12a3 3 0 005 2.2l7.1 4.2c-.1.2-.1.4-.1.6a2.9 2.9 0 102.9-2.9z"/></svg>
+      <span>مشاركة</span>
+    </button>
   </div>
   <div class="badge">بيئة تجريبية</div>
   <h1>جرّب الصفوة قبل أن تنزّله</h1>
@@ -267,6 +283,19 @@
 </main>
 
 <script>
+(function () {
+  var b = document.getElementById("shareBtn"), url = "https://safwa-app.github.io/try.html";
+  var label = b.querySelector("span");
+  function flash(t) { label.textContent = t; setTimeout(function () { label.textContent = "مشاركة"; }, 1800); }
+  b.addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({ title: "جرّب تطبيق الصفوة قبل تنزيله", url: url }).catch(function () {});
+      return;
+    }
+    try { navigator.clipboard.writeText(url).then(function () { flash("نُسخ الرابط"); }, function () { flash(url); }); }
+    catch (e) { flash(url); }
+  });
+})();
 document.querySelectorAll(".copy").forEach(function (b) {
   b.addEventListener("click", function () {
     var text = b.getAttribute("data-copy");

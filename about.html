@@ -115,7 +115,8 @@
   :root[data-theme="dark"] .theme-btn { background: var(--band-fg); }
   .theme-btn svg { width: 18px; height: 18px; fill: currentColor; }
   @media (max-width: 900px) { .nav nav { display: none; } .nav .cta { margin-inline-start: auto; } }
-  @media (max-width: 420px) { .brand b { font-size: 16px; } .pill.ghost { display: none; } }
+  /* الإخفاء للشريط العلويّ وحده: أزرار البطل والتنزيل (جرّبه · سجّل مركزك) تبقى على الجوال */
+  @media (max-width: 420px) { .brand b { font-size: 16px; } .nav .pill.ghost { display: none; } }
   .pill.ghost { background: transparent; color: var(--band-fg); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
 
   /* ── البطل ── */
@@ -560,6 +561,7 @@
     <p class="lead">تطبيقٌ يجمع عمل المحفّظ والمشرف ومدير المركز ولجان الاختبار والمقرئ في مكانٍ واحد: التسميع اليوميّ والحضور، الخطط والاختبارات والشهادات، مجالس الإقراء والأسانيد، ودورات التجويد، وتقاريرُ جاهزة بضغطة. ويصل وليّ الأمر إلى مسيرة ابنه من هاتفه.</p>
     <div class="actions">
       <a class="pill" href="download.html">تنزيل التطبيق</a>
+      <a class="pill ghost" href="try.html">جرّبه قبل التنزيل، بلا حساب</a>
       <a class="pill ghost" href="#join" data-open-join>سجّل مركزك في البرنامج</a>
     </div>
     <p class="ayah">﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾<small>سورة المزّمّل · الآية 4</small></p>
@@ -1077,6 +1079,7 @@
     </div>
     <div class="apps">
       <a class="pill" href="download.html">صفحة التنزيل</a>
+      <a class="pill ghost" href="try.html">جرّبه قبل التنزيل</a>
     </div>
   </div>
 </section>

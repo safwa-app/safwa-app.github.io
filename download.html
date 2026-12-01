@@ -84,6 +84,21 @@
     background: color-mix(in srgb, var(--gold) 14%, transparent);
   }
   .device b { color: var(--gold); font-weight: 700; }
+  .try-row { margin-top: 16px; }
+  .try {
+    display: inline-flex; align-items: center; gap: 12px; text-align: start;
+    padding: 12px 22px 12px 26px; border-radius: 14px; text-decoration: none;
+    background: #8f6c1f; color: #fff; font-weight: 700; font-size: 17px; line-height: 1.35; /* أبيض عليه 4.8:1 */
+    box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .6);
+    transition: transform .08s ease;
+  }
+  .try svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+  .try small { display: block; font-weight: 400; font-size: 13px; opacity: .9; }
+  .try:hover { transform: translateY(-1px); }
+  .try:active { transform: scale(.98); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .try { background: var(--gold); color: #1a1507; } }
+  :root[data-theme="dark"] .try { background: var(--gold); color: #1a1507; }
+  @media (prefers-reduced-motion: reduce) { .try { transition: none; } .try:hover { transform: none; } }
 
   /* فوق الشريط: الشريط مُموضَع (relative) فيُرسم فوق ما ليس مموضَعًا ويحجب رأسَي البطاقتين */
   .wrap { position: relative; z-index: 1; max-width: 1080px; margin: -36px auto 0; padding-inline: 16px; padding-block: 0 48px; }
@@ -174,6 +189,13 @@
   <div class="tagline">لمتابعة الحلقات القرآنية</div>
   <p>نزّل التطبيق المناسب لك ولجهازك. على أندرويد يُثبَّت ملف APK، وعلى الآيفون والحاسوب يعمل التطبيق من المتصفّح.</p>
   <div class="device" id="device">جهازك: <b id="deviceName">جارٍ التعرّف…</b></div>
+  <!-- 🧪 التجربة قبل التنزيل: هنا لا بين نسخ الأجهزة، فهي لكل جهاز، ولمن لم يقرّر بعد -->
+  <div class="try-row">
+    <a class="try" href="try.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 18.4 14 10.67V6.5l1.35-1.69A.5.5 0 0014.96 4H9.04a.5.5 0 00-.39.81L10 6.5v4.17L4.2 18.4A1 1 0 005 20h14a1 1 0 00.8-1.6z"/></svg>
+      <span>جرّب التطبيق قبل تنزيله <small>مؤسسةٌ تجريبية: بلا تنزيل ولا حساب</small></span>
+    </a>
+  </div>
 </header>
 
 <main class="wrap">
@@ -217,12 +239,6 @@
           </a>
           <a class="btn" href="https://safwa-staff.github.io/app/" target="_blank" rel="noopener">
             النسخة الكاملة <small>كل الشاشات، وتحتاج إنترنت</small>
-          </a>
-          <a class="btn" href="https://safwa-staff.github.io/app/?guest=1" target="_blank" rel="noopener">
-            جرّب قبل التنزيل <small>مؤسسةٌ تجريبية ببياناتٍ وهمية، بلا حساب</small>
-          </a>
-          <a class="btn" href="demo-guide.pdf" target="_blank" rel="noopener">
-            دليل التجربة المصوّر <small>PDF: الأدوار الثلاثة وتقارير حيّة من المؤسسة التجريبية</small>
           </a>
         </div>
         <p>نسخة الآيفون تعمل كذلك في متصفّح أيّ جوالٍ أو حاسوب، فمن لا يستطيع تثبيت تطبيق أندرويد يستعملها.</p>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جرّب الصفوة قبل تنزيله</title>
+<meta name="description" content="ادخل إلى مؤسسةٍ تجريبية ببياناتٍ وهمية واختبر تطبيق الصفوة بدور معلّم الحلقة أو المشرف أو مدير المؤسسة، بلا تنزيل ولا حساب.">
+<meta property="og:title" content="جرّب الصفوة قبل تنزيله">
+<meta property="og:description" content="مؤسسةٌ تجريبية ببياناتٍ وهمية: اختر دورك وادخل، بلا تنزيل ولا حساب.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+  /* صفحة التجربة: ألوان صفحة التنزيل نفسها. الرأس سؤالٌ واحد («بأيّ دور؟») والأدوار الثلاثة هي الصفحة */
+  :root {
+    --ink: #142a25; --gold: #b38b2c; --gold-soft: #f3ead2; --gold-text: #8f6c1f;
+    --bg: #f2f5f3; --surface: #ffffff; --fg: #1c2522; --muted: #5f6d68; --line: #dbe3df;
+    --warn-bg: #fbf3e0; --warn-fg: #7a5a12; --band-fg: #f4efe2;
+    --f-display: "Reem Kufi", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+    --f-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #0b1a17; --gold: #d4ad4f; --gold-soft: #2e2716; --gold-text: #d4ad4f;
+      --bg: #101b19; --surface: #172522; --fg: #e6ece9; --muted: #9db0a9; --line: #263733;
+      --warn-bg: #2c2412; --warn-fg: #e7c773; --band-fg: #f4efe2;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--f-body); font-size: 15.5px; line-height: 1.75; direction: rtl;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+
+  .band {
+    position: relative; overflow: hidden; background: var(--ink); color: var(--band-fg);
+    padding: 40px 16px 72px; text-align: center;
+  }
+  .band::before {
+    content: ""; position: absolute; inset: -60% -10% auto; height: 160%;
+    background: repeating-conic-gradient(from 0deg at 50% 100%,
+      rgba(212, 173, 79, .22) 0deg 2deg, transparent 2deg 9deg);
+    mask-image: radial-gradient(circle at 50% 100%, #000 10%, transparent 62%);
+    -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 10%, transparent 62%);
+    pointer-events: none;
+  }
+  .band > * { position: relative; }
+  .badge {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .3px;
+    padding: 3px 12px; border-radius: 999px; margin-bottom: 12px;
+    background: rgba(212, 173, 79, .16); border: 1px solid rgba(212, 173, 79, .55); color: #e2c172;
+  }
+  .band h1 {
+    font-family: var(--f-display); font-weight: 700;
+    font-size: clamp(28px, 6vw, 42px); line-height: 1.3; margin: 0 0 10px; text-wrap: balance;
+  }
+  .band p { margin: 0 auto; max-width: 54ch; opacity: .88; text-wrap: pretty; }
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+  .facts li {
+    font-size: 13.5px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14);
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 1000px; margin: -44px auto 0; padding: 0 16px 48px; }
+
+  .ask {
+    font-family: var(--f-display); font-size: 21px; text-align: center; margin: 0 0 12px;
+    color: var(--band-fg); position: relative; top: -6px;
+  }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .role {
+    display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 20px 18px 18px; text-decoration: none;
+    box-shadow: 0 12px 30px -18px rgba(10, 30, 25, .35);
+    transition: transform .1s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .role:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 16px 34px -18px rgba(10, 30, 25, .45); }
+  .role:active { transform: scale(.985); }
+  .role-head { display: flex; align-items: center; gap: 12px; }
+  .role-icon {
+    width: 46px; height: 46px; border-radius: 13px; flex: none;
+    display: grid; place-items: center; background: var(--gold-soft); color: var(--gold);
+  }
+  .role-icon svg { width: 26px; height: 26px; fill: currentColor; }
+  .role h2 { font-family: var(--f-display); font-size: 21px; margin: 0; line-height: 1.35; }
+  .role .sub { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .role ul { margin: 0; padding-inline-start: 20px; font-size: 14px; color: var(--muted); flex: 1; }
+  .role li::marker { color: var(--gold); }
+  .go {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 4px; padding: 11px 14px; border-radius: 12px;
+    background: #8f6c1f; color: #fff; font-weight: 700; font-size: 15.5px; /* أبيض عليه 4.8:1 */
+  }
+  @media (prefers-color-scheme: dark) { .go { background: var(--gold); color: #1a1507; } }
+  .go svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .know { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+  .know > div { border-inline-start: 3px solid var(--gold); padding: 2px 14px 4px; min-width: 0; }
+  .know h3 { margin: 0 0 2px; font-size: 15.5px; }
+  .know p { margin: 0; font-size: 14px; color: var(--muted); }
+  .know b { color: var(--fg); }
+
+  .more {
+    margin-top: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  .more p { margin: 0; flex: 1 1 260px; color: var(--muted); font-size: 14.5px; }
+  .more p b { color: var(--fg); }
+  .btn {
+    display: inline-flex; flex-direction: column; justify-content: center;
+    padding: 9px 16px; border-radius: 12px; text-decoration: none;
+    border: 1.5px solid var(--gold-text); color: var(--gold-text); font-weight: 700; font-size: 14.5px; line-height: 1.4;
+    flex: 0 1 auto;
+  }
+  .btn small { font-weight: 400; font-size: 12px; opacity: .85; }
+
+  .share { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: 13.5px; color: var(--muted); }
+  .share code {
+    direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; user-select: all;
+  }
+  .copy { font: inherit; font-size: 12.5px; cursor: pointer; color: var(--muted); background: none; border: 1px dashed var(--line); border-radius: 8px; padding: 3px 10px; }
+  .copy.done { color: var(--gold); border-color: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce) { .role { transition: none; } .role:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="badge">بيئة تجريبية</div>
+  <h1>جرّب الصفوة قبل أن تنزّله</h1>
+  <p>ادخل إلى «مؤسسة النور التجريبية»: مراكز وحلقات وطلاب وتسميع وتقارير، كلّها ببياناتٍ وهمية. اختر الدور الأقرب إليك، وستجد التطبيق كما يراه صاحب هذا الدور.</p>
+  <ul class="facts">
+    <li>بلا تنزيل</li>
+    <li>بلا حساب ولا كلمة مرور</li>
+    <li>في متصفّح الجوال أو الحاسوب</li>
+  </ul>
+</header>
+
+<main class="wrap">
+  <p class="ask">بأيّ دورٍ تجرّب؟</p>
+
+  <div class="roles">
+    <a class="role" href="https://safwa-staff.github.io/app/?guest=teacher">
+      <div class="role-head">
+        <span class="role-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.1-.35-2.3-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></span>
+        <div>
+          <h2>معلّم الحلقة</h2>
+          <p class="sub">حلقةٌ فيها طلاب، تتابعهم يومًا بيوم</p>
+        </div>
+      </div>
+      <ul>
+        <li>رصد التسميع والحضور لطلاب حلقتك</li>
+        <li>خطّة كلّ طالب وما أنجز منها</li>
+        <li>ترشيح طالبٍ للاختبار</li>
+      </ul>
+      <span class="go">ادخل معلّمًا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></span>
+    </a>
+
+    <a class="role" href="https://safwa-staff.github.io/app/?guest=supervisor">
+      <div class="role-head">
+        <span class="role-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg></span>
+        <div>
+          <h2>المشرف</h2>
+          <p class="sub">عدّة حلقات تتابع سيرها ومعلّميها</p>
+        </div>
+      </div>
+      <ul>
+        <li>حال الحلقات: من رصد ومن تأخّر</li>
+        <li>الزيارات الميدانية وتقاريرها</li>
+        <li>لجنة الاختبار ورصد الدرجات</li>
+      </ul>
+      <span class="go">ادخل مشرفًا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></span>
+    </a>
+
+    <a class="role" href="https://safwa-staff.github.io/app/?guest=manager">
+      <div class="role-head">
+        <span class="role-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg></span>
+        <div>
+          <h2>مدير المؤسسة</h2>
+          <p class="sub">المؤسسة كلّها: مراكزها وموظفوها</p>
+        </div>
+      </div>
+      <ul>
+        <li>المراكز والحلقات والموظفون</li>
+        <li>التقارير الشهرية والخلاصات</li>
+        <li>المالية والإجراءات الإدارية</li>
+      </ul>
+      <span class="go">ادخل مديرًا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></span>
+    </a>
+  </div>
+
+  <section class="know" aria-label="قبل أن تبدأ">
+    <div>
+      <h3>البيانات وهمية، وتعود كل ليلة</h3>
+      <p>عدّل وأضف وجرّب ما شئت، فلن تُفسد شيئًا. كل ما في المؤسسة التجريبية يعود إلى أصله <b>كل ليلة</b>.</p>
+    </div>
+    <div>
+      <h3>لا تكتب بياناتٍ حقيقية</h3>
+      <p>الأدوار مشتركة بين كل الزوّار، فما تكتبه يراه غيرك. لا تُدخل أسماء طلابك ولا أرقامهم.</p>
+    </div>
+    <div>
+      <h3>جرّب دورًا آخر</h3>
+      <p>اخرج من القائمة الجانبية، ثم اختر الدور الآخر من شاشة الدخول، أو ارجع إلى هذه الصفحة.</p>
+    </div>
+  </section>
+
+  <div class="more">
+    <p>تفضّل أن تتصفّح قبل أن تدخل؟ <b>دليل التجربة المصوّر</b> يعرض الأدوار الثلاثة وتقارير حيّة من المؤسسة التجريبية.</p>
+    <a class="btn" href="demo-guide.pdf" target="_blank" rel="noopener">دليل التجربة <small>PDF</small></a>
+  </div>
+
+  <div class="more">
+    <p><b>أعجبك؟</b> نزّل التطبيق لجهازك، أو اطلب تسجيل مؤسستك ومراكزك.</p>
+    <a class="btn" href="download.html">تنزيل التطبيق</a>
+    <a class="btn" href="about.html#join">سجّل مؤسستك</a>
+  </div>
+
+  <div class="share">
+    أرسل هذه الصفحة لغيرك:
+    <code>https://safwa-app.github.io/try.html</code>
+    <button class="copy" type="button" data-copy="https://safwa-app.github.io/try.html">نسخ الرابط</button>
+  </div>
+</main>
+
+<script>
+document.querySelectorAll(".copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var text = b.getAttribute("data-copy");
+    function ok() { b.textContent = "نُسخ"; b.classList.add("done"); setTimeout(function () { b.textContent = "نسخ الرابط"; b.classList.remove("done"); }, 1800); }
+    function fallback() {
+      var code = b.parentNode.querySelector("code");
+      var r = document.createRange(); r.selectNodeContents(code);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = "حدّد الرابط وانسخه";
+    }
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>

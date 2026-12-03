@@ -538,6 +538,7 @@
     <nav aria-label="أقسام الصفحة">
       <a href="#numbers">الأرقام</a>
       <a href="#why">الهدف</a>
+      <a href="#orgs">يعمل بالصفوة</a>
       <a href="#features">الميزات</a>
       <a href="#reports">التقارير</a>
       <a href="#join">سجّل مركزك</a>
@@ -630,6 +631,17 @@
     </div>
   </div>
 </div>
+
+<!-- ═══ يعمل بالصفوة (participants.js من public/orgs؛ مخفيٌّ إن تعذّر الجلب) ═══ -->
+<section class="block gutter" id="orgs" data-safwa-orgs hidden aria-labelledby="orgs-h">
+  <div class="inner">
+    <p class="eyebrow">يعمل بالصفوة</p>
+    <h2 id="orgs-h">مؤسساتٌ ومراكز تخدم القرآن بالبرنامج</h2>
+    <p class="intro">من سجّل في مراكزه تسميعًا أو اختبارًا في آخر 30 يومًا: <b data-orgs-sum></b>. جزاهم الله خيرًا.</p>
+    <div class="og-grid" data-orgs-grid></div>
+    <p class="intro" style="margin:18px 0 0">مركزك ليس هنا؟ <a href="#join" data-open-join><b>سجّله في البرنامج</b></a>، مجّانًا لوجه الله.</p>
+  </div>
+</section>
 
 <!-- ═══ الهدف ═══ -->
 <section class="block gutter" id="why" aria-labelledby="why-h">
@@ -1559,5 +1571,6 @@
   go(1);
 })();
 </script>
+<script src="participants.js" defer></script>
 </body>
 </html>

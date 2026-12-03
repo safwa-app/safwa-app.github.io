@@ -331,6 +331,14 @@
     </section>
   </div>
 
+  <!-- 🤝 يعمل بالصفوة: يملؤه participants.js من public/orgs، ويبقى مخفيًّا إن تعذّر الجلب -->
+  <section class="notes" data-safwa-orgs hidden aria-labelledby="orgs-h">
+    <h2 id="orgs-h">يعمل بالصفوة</h2>
+    <p>مؤسساتٌ ومراكز سجّلت تسميعًا أو اختبارًا على التطبيق في آخر 30 يومًا: <b data-orgs-sum></b>.</p>
+    <div class="og-grid" data-orgs-grid></div>
+    <p style="margin-top:14px">مركزك ليس هنا؟ <a href="about.html#join"><b>سجّله في البرنامج</b></a>، مجّانًا لوجه الله.</p>
+  </section>
+
   <!-- ملاحظات للجميع -->
   <section class="notes" aria-labelledby="notes-h">
     <h2 id="notes-h">ملاحظات للجميع</h2>
@@ -445,6 +453,7 @@
   });
 })();
 </script>
+<script src="participants.js" defer></script>
 
 </body>
 </html>
